@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Savat - X Market</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>Savat</h1>
+<nav>
+<a href="HMTL.HTML">Orqaga</a>
+</nav>
+</header>
+<div class="container">
+    <div class="cart-summary">
+        <h2>Savatdagi mahsulotlar</h2>
+        <div id="cart-items"></div>
+    </div>
+
+    <div class="cart-controls">
+        <div class="coupon">
+            <label for="coupon">Kupon kodi:</label>
+            <input type="text" id="coupon" placeholder="MASHAALLAH - 10%">
+            <button id="apply-coupon">Qo'llash</button>
+            <p id="coupon-msg" class="muted"></p>
+        </div>
+
+        <div class="shipping">
+            <label for="shipping">Yetkazib berish:</label>
+            <select id="shipping">
+                <option value="0">Standart (Bepul)</option>
+                <option value="5">Express (+$5)</option>
+            </select>
+        </div>
+
+        <div class="totals">
+            <p>Oraliq jami: $<span id="subtotal">0</span></p>
+            <p>Chegirma: -$<span id="discount">0</span></p>
+            <p>Yetkazib berish: $<span id="shipping-cost">0</span></p>
+            <p>Soliq (10%): $<span id="tax">0</span></p>
+            <h3>Jami to'lov: $<span id="grand-total">0</span></h3>
+        </div>
+
+        <div class="actions">
+            <button onclick="clearCart()" class="btn-secondary">Savatni tozalash</button>
+            <button id="checkout" class="btn-primary">Buyurtma berish</button>
+        </div>
+    </div>
+</div>
+<footer>
+<p>&copy; 2026 X Market. Barcha huquqlar himoyalangan.</p>
+</footer>
+<script>
+const imageMap = {
+    'iPhone 17': 'iphone17.avif',
+    'iPhone 16 pro max': 'iphone16.jpg',
+    'Dell Laptop': 'noytbook1.avif',
+    'Mac Book': 'mac bok.jpg',
+    'HP Laptop': 'hp.webp'
+};
+
+let cart = JSON.parse(localStorage.getItem('cart') || '{}');
+let cartCount = 0;
+let cartTotal = 0;
+
+function updateCartDisplay() {
+    const cartItems = document.getElementById('cart-items');
+    cartItems.innerHTML = '';
+    cartCount = 0;
+    cartTotal = 0;
+
+    for (const [name, item] of Object.entries(cart)) {
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `
+            <div class="cart-left">
+                <img src="${imageMap[name]}" alt="${name}">
+            </div>
+            <div class="cart-mid">
+                <h4>${name}</h4>
+                <p class="price">$${item.price}</p>
+                <div class="qty-controls">
+                    <button class="qty-btn" onclick="changeQuantity('${name}', -1)">-</button>
+                    <span class="qty">${item.quantity}</span>
+                    <button class="qty-btn" onclick="changeQuantity('${name}', 1)">+</button>
+                </div>
+            </div>
+            <div class="cart-right">
+                <p class="item-total">$${(item.price * item.quantity).toFixed(2)}</p>
+                <button class="remove-btn" onclick="removeFromCart('${name}')">Olib tashlash</button>
+            </div>
+        `;
+        cartItems.appendChild(div);
+        cartCount += item.quantity;
+        cartTotal += item.price * item.quantity;
+    }
+
+    document.getElementById('cart-total').innerText = cartTotal;
+}
+
+function changeQuantity(name, delta) {
+    if (cart[name]) {
+        cart[name].quantity += delta;
+        if (cart[name].quantity <= 0) {
+            delete cart[name];
+        }
+        localStorage.setItem('cart', JSON.stringify(cart));
+        updateCartDisplay();
+    }
+}
+
+function removeFromCart(name) {
+    delete cart[name];
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartDisplay();
+}
+
+function clearCart() {
+    cart = {};
+    localStorage.removeItem('cart');
+    updateCartDisplay();
+}
+
+function goToOrder() {
+    // save computed totals and navigate to order page
+    const summary = {
+        subtotal: Number(document.getElementById('subtotal')?.innerText || cartTotal),
+        discount: Number(document.getElementById('discount')?.innerText || 0),
+        shipping: Number(document.getElementById('shipping-cost')?.innerText || 0),
+        tax: Number(document.getElementById('tax')?.innerText || 0),
+        total: Number(document.getElementById('grand-total')?.innerText || cartTotal)
+    };
+    localStorage.setItem('orderSummary', JSON.stringify(summary));
+    // store cart as well
+    localStorage.setItem('cart', JSON.stringify(cart));
+    window.location.href = 'order.html';
+}
+
+// coupon & totals logic
+function recalcTotals(){
+    let subtotal = 0;
+    for (const [name, item] of Object.entries(cart)){
+        subtotal += item.price * item.quantity;
+    }
+    const coupon = sessionStorage.getItem('coupon') || '';
+    let discount = 0;
+    if(coupon === 'MASHAALLAH') discount = +(subtotal * 0.10).toFixed(2);
+    const shippingCost = Number(document.getElementById('shipping')?.value || 0);
+    const tax = +((subtotal - discount) * 0.10).toFixed(2);
+    const total = +(subtotal - discount + shippingCost + tax).toFixed(2);
+
+    document.getElementById('subtotal').innerText = subtotal;
+    document.getElementById('discount').innerText = discount;
+    document.getElementById('shipping-cost').innerText = shippingCost;
+    document.getElementById('tax').innerText = tax;
+    document.getElementById('grand-total').innerText = total;
+}
+
+document.getElementById('apply-coupon')?.addEventListener('click', ()=>{
+    const code = document.getElementById('coupon').value.trim();
+    if(code === 'MASHAALLAH'){
+        sessionStorage.setItem('coupon', code);
+        document.getElementById('coupon-msg').innerText = "10% chegirma qo'llandi";
+    } else {
+        sessionStorage.removeItem('coupon');
+        document.getElementById('coupon-msg').innerText = "Noto'g'ri kupon";
+    }
+    updateCartDisplay();
+    recalcTotals();
+});
+
+document.getElementById('shipping')?.addEventListener('change', ()=>{
+    recalcTotals();
+});
+
+document.getElementById('checkout')?.addEventListener('click', ()=>{
+    goToOrder();
+});
+
+// initial render
+updateCartDisplay();
+recalcTotals();
+</script>
+</body>
+</html>

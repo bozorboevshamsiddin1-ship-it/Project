@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buyurtma berish - X Market</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>Buyurtma berish</h1>
+<nav>
+<a href="HMTL.HTML">Orqaga</a>
+</nav>
+</header>
+<div class="container">
+<div class="order-summary">
+<h2>Buyurtma xulosasi</h2>
+    <div id="order-items"></div>
+    <div class="order-totals">
+        <p>Oraliq jami: $<span id="order-subtotal">0</span></p>
+        <p>Chegirma: -$<span id="order-discount">0</span></p>
+        <p>Yetkazib berish: $<span id="order-shipping">0</span></p>
+        <p>Soliq: $<span id="order-tax">0</span></p>
+        <h3>Jami: $<span id="order-total">0</span></h3>
+    </div>
+    </div>
+
+    <form id="order-form" action="#" method="post">
+<div class="form-group">
+<label for="name">Ism:</label>
+<input type="text" id="name" name="name" required placeholder="Ismingizni kiriting">
+</div>
+<div class="form-group">
+<label for="address">Manzil:</label>
+<input type="text" id="address" name="address" required placeholder="Manzilingizni kiriting">
+</div>
+<div class="form-group">
+<label for="phone">Telefon:</label>
+<input type="tel" id="phone" name="phone" required placeholder="+998 XX XXX XX XX">
+</div>
+<div class="form-group">
+<label for="email">Email:</label>
+<input type="email" id="email" name="email" required placeholder="email@example.com">
+</div>
+    <button type="submit">Buyurtma berish</button>
+  </form>
+  </div>
+<script>
+const imageMap = {
+    'iPhone 17': 'iphone17.avif',
+    'iPhone 16 pro max': 'iphone16.jpg',
+    'Dell Laptop': 'noytbook1.avif',
+    'Mac Book': 'mac bok.jpg',
+    'HP Laptop': 'hp.webp'
+};
+
+// Load cart and optional orderSummary from previous page
+const cart = JSON.parse(localStorage.getItem('cart') || '{}');
+const orderSummary = JSON.parse(localStorage.getItem('orderSummary') || '{}');
+const orderItems = document.getElementById('order-items');
+
+let subtotal = 0;
+for (const [name, item] of Object.entries(cart)) {
+    const div = document.createElement('div');
+    div.className = 'order-item';
+    div.innerHTML = `
+        <img src="${imageMap[name] || ''}" alt="${name}">
+        <div>
+            <h4>${name}</h4>
+            <p>Miqdor: ${item.quantity}</p>
+            <p>Narx: $${item.price} x ${item.quantity} = $${item.price * item.quantity}</p>
+        </div>
+    `;
+    orderItems.appendChild(div);
+    subtotal += item.price * item.quantity;
+}
+
+const discount = orderSummary.discount || 0;
+const shipping = orderSummary.shipping || 0;
+const tax = orderSummary.tax || +((subtotal - discount) * 0.10).toFixed(2);
+const total = orderSummary.total || +(subtotal - discount + shipping + tax).toFixed(2);
+
+document.getElementById('order-subtotal').innerText = subtotal;
+document.getElementById('order-discount').innerText = discount;
+document.getElementById('order-shipping').innerText = shipping;
+document.getElementById('order-tax').innerText = tax;
+document.getElementById('order-total').innerText = total;
+
+// Prefill form if user data stored
+const storedName = localStorage.getItem('customerName') || '';
+if(storedName) document.getElementById('name').value = storedName;
+
+// On submit - simulate order placement
+document.getElementById('order-form').addEventListener('submit', (e)=>{
+    e.preventDefault();
+    // collect form, here we just store customer name and clear cart
+    const name = document.getElementById('name').value;
+    localStorage.setItem('customerName', name);
+    // In real app, send order to server here
+    alert('Buyurtma qabul qilindi. Rahmat!');
+    localStorage.removeItem('cart');
+    localStorage.removeItem('orderSummary');
+    window.location.href = 'HMTL.HTML';
+});
+</script>
+<footer>
+<p>&copy; 2026 X Market. Barcha huquqlar himoyalangan.</p>
+</footer>
+</body>
+</html>

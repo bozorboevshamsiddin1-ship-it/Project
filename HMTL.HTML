@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>X Market - Online Do'kon</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<h1>X Market</h1>
+<nav>
+<a href="#products">Mahsulotlar</a>
+<a href="cart.html">Savat</a>
+<a href="order.html">Buyurtma</a>
+</nav>
+<div class="search-filter">
+<input type="text" id="search" placeholder="Mahsulot qidirish...">
+<div class="categories">
+<button class="category-btn active" data-category="all">Barcha</button>
+<button class="category-btn" data-category="phone">Telefonlar</button>
+<button class="category-btn" data-category="laptop">Noutbuklar</button>
+</div>
+</div>
+</header>
+
+<section id="products" class="products">
+
+<div class="product" data-category="phone">
+<img src="iphone17.avif" alt="Telefon">
+<h3>iPhone 17</h3>
+<p class="price">$2000</p>
+<p class="description">Yangi model telefon, yuqori sifatli kamera bilan.</p>
+<div class="rating">⭐⭐⭐⭐⭐ (4.8)</div>
+<button onclick="addToCart('iPhone 17', 300)">Savatga qo'shish</button>
+</div>
+
+<div class="product" data-category="phone">
+<img src="iphone16.jpg" alt="Telefon">
+<h3>iPhone 16 pro max</h3>
+<p class="price">$1800</p>
+<p class="description">Eng yangi texnologiya bilan jihozlangan premium telefon.</p>
+<div class="rating">⭐⭐⭐⭐⭐ (4.9)</div>
+<button onclick="addToCart('iPhone 16 pro max', 1800)">Savatga qo'shish</button>
+</div>
+
+<div class="product" data-category="laptop">
+<img src="noytbook1.avif" alt="Noutbuk">
+<h3>Dell Laptop</h3>
+<p class="price">$5500</p>
+<p class="description">Ish va o'yin uchun ideal noutbuk.</p>
+<div class="rating">⭐⭐⭐⭐ (4.5)</div>
+<button onclick="addToCart('Dell Laptop', 5500)">Savatga qo'shish</button>
+</div>
+
+<div class="product" data-category="laptop">
+<img src="mac bok.jpg" alt="Noutbuk">
+<h3>Mac Book</h3>
+<p class="price">$5500</p>
+<p class="description">Tez va ishonchli noutbuk.</p>
+<div class="rating">⭐⭐⭐⭐⭐ (4.7)</div>
+<button onclick="addToCart('Mac Book', 5500)">Savatga qo'shish</button>
+</div>
+
+<div class="product" data-category="laptop">
+<img src="hp.webp" alt="Noutbuk">
+<h3>HP Laptop</h3>
+<p class="price">$5500</p>
+<p class="description">Batareyasi uzoq davom etuvchi noutbuk.</p>
+<div class="rating">⭐⭐⭐⭐ (4.6)</div>
+<button onclick="addToCart('HP Laptop', 5500)">Savatga qo'shish</button>
+</div>
+
+<div class="product" data-category="laptop">
+<img src="hp.webp" alt="Noutbuk">
+<h3>HP Laptop</h3>
+<p class="price">$5500</p>
+<p class="description">Batareyasi uzoq davom etuvchi noutbuk.</p>
+<div class="rating">⭐⭐⭐⭐ (4.6)</div>
+<button onclick="addToCart('HP Laptop', 5500)">Savatga qo'shish</button>
+</div>
+
+<div class="product" data-category="laptop">
+<img src="hp.webp" alt="Noutbuk">
+<h3>HP Laptop</h3>
+<p class="price">$5500</p>
+<p class="description">Batareyasi uzoq davom etuvchi noutbuk.</p>
+<div class="rating">⭐⭐⭐⭐ (4.6)</div>
+<button onclick="addToCart('HP Laptop', 5500)">Savatga qo'shish</button>
+</div>
+
+<div class="product" data-category="laptop">
+<img src="hp.webp" alt="Noutbuk">
+<h3>HP Laptop</h3>
+<p class="price">$5500</p>
+<p class="description">Batareyasi uzoq davom etuvchi noutbuk.</p>
+<div class="rating">⭐⭐⭐⭐ (4.6)</div>
+<button onclick="addToCart('HP Laptop', 5500)">Savatga qo'shish</button>
+</div>
+
+<div class="product" data-category="laptop">
+<img src="hp.webp" alt="Noutbuk">
+<h3>HP Laptop</h3>
+<p class="price">$5500</p>
+<p class="description">Batareyasi uzoq davom etuvchi noutbuk.</p>
+<div class="rating">⭐⭐⭐⭐ (4.6)</div>
+<button onclick="addToCart('HP Laptop', 5500)">Savatga qo'shish</button>
+</div>
+
+<div class="product" data-category="laptop">
+<img src="hp.webp" alt="Noutbuk">
+<h3>HP Laptop</h3>
+<p class="price">$5500</p>
+<p class="description">Batareyasi uzoq davom etuvchi noutbuk.</p>
+<div class="rating">⭐⭐⭐⭐ (4.6)</div>
+<button onclick="addToCart('HP Laptop', 5500)">Savatga qo'shish</button>
+</div>
+
+
+<div class="product" data-category="laptop">
+<img src="hp.webp" alt="Noutbuk">
+<h3>HP Laptop</h3>
+<p class="price">$5500</p>
+<p class="description">Batareyasi uzoq davom etuvchi noutbuk.</p>
+<div class="rating">⭐⭐⭐⭐ (4.6)</div>
+<button onclick="addToCart('HP Laptop', 5500)">Savatga qo'shish</button>
+</div>
+
+
+<div class="product" data-category="laptop">
+<img src="hp.webp" alt="Noutbuk">
+<h3>HP Laptop</h3>
+<p class="price">$5500</p>
+<p class="description">Batareyasi uzoq davom etuvchi noutbuk.</p>
+<div class="rating">⭐⭐⭐⭐ (4.6)</div>
+<button onclick="addToCart('HP Laptop', 5500)">Savatga qo'shish</button>
+</div>
+
+
+<div class="product" data-category="laptop">
+<img src="hp.webp" alt="Noutbuk">
+<h3>HP Laptop</h3>
+<p class="price">$5500</p>
+<p class="description">Batareyasi uzoq davom etuvchi noutbuk.</p>
+<div class="rating">⭐⭐⭐⭐ (4.6)</div>
+<button onclick="addToCart('HP Laptop', 5500)">Savatga qo'shish</button>
+</div>
+
+
+<div class="product" data-category="laptop">
+<img src="hp.webp" alt="Noutbuk">
+<h3>HP Laptop</h3>
+<p class="price">$5500</p>
+<p class="description">Batareyasi uzoq davom etuvchi noutbuk.</p>
+<div class="rating">⭐⭐⭐⭐ (4.6)</div>
+<button onclick="addToCart('HP Laptop', 5500)">Savatga qo'shish</button>
+</div>
+
+
+<div class="product" data-category="laptop">
+<img src="hp.webp" alt="Noutbuk">
+<h3>HP Laptop</h3>
+<p class="price">$5500</p>
+<p class="description">Batareyasi uzoq davom etuvchi noutbuk.</p>
+<div class="rating">⭐⭐⭐⭐ (4.6)</div>
+<button onclick="addToCart('HP Laptop', 5500)">Savatga qo'shish</button>
+</div>
+
+
+<div class="product" data-category="laptop">
+<img src="hp.webp" alt="Noutbuk">
+<h3>HP Laptop</h3>
+<p class="price">$5500</p>
+<p class="description">Batareyasi uzoq davom etuvchi noutbuk.</p>
+<div class="rating">⭐⭐⭐⭐ (4.6)</div>
+<button onclick="addToCart('HP Laptop', 5500)">Savatga qo'shish</button>
+</div>
+
+
+<div class="product" data-category="laptop">
+<img src="hp.webp" alt="Noutbuk">
+<h3>HP Laptop</h3>
+<p class="price">$5500</p>
+<p class="description">Batareyasi uzoq davom etuvchi noutbuk.</p>
+<div class="rating">⭐⭐⭐⭐ (4.6)</div>
+<button onclick="addToCart('HP Laptop', 5500)">Savatga qo'shish</button>
+</div>
+
+
+<div class="product" data-category="laptop">
+<img src="hp.webp" alt="Noutbuk">
+<h3>HP Laptop</h3>
+<p class="price">$5500</p>
+<p class="description">Batareyasi uzoq davom etuvchi noutbuk.</p>
+<div class="rating">⭐⭐⭐⭐ (4.6)</div>
+<button onclick="addToCart('HP Laptop', 5500)">Savatga qo'shish</button>
+</div>
+
+
+<div class="product" data-category="laptop">
+<img src="hp.webp" alt="Noutbuk">
+<h3>HP Laptop</h3>
+<p class="price">$5500</p>
+<p class="description">Batareyasi uzoq davom etuvchi noutbuk.</p>
+<div class="rating">⭐⭐⭐⭐ (4.6)</div>
+<button onclick="addToCart('HP Laptop', 5500)">Savatga qo'shish</button>
+</div>
+
+
+<div class="product" data-category="laptop">
+<img src="hp.webp" alt="Noutbuk">
+<h3>HP Laptop</h3>
+<p class="price">$5500</p>
+<p class="description">Batareyasi uzoq davom etuvchi noutbuk.</p>
+<div class="rating">⭐⭐⭐⭐ (4.6)</div>
+<button onclick="addToCart('HP Laptop', 5500)">Savatga qo'shish</button>
+</div>
+
+
+<div class="product" data-category="laptop">
+<img src="hp.webp" alt="Noutbuk">
+<h3>HP Laptop</h3>
+<p class="price">$5500</p>
+<p class="description">Batareyasi uzoq davom etuvchi noutbuk.</p>
+<div class="rating">⭐⭐⭐⭐ (4.6)</div>
+<button onclick="addToCart('HP Laptop', 5500)">Savatga qo'shish</button>
+</div>
+
+
+<div class="product" data-category="laptop">
+<img src="hp.webp" alt="Noutbuk">
+<h3>HP Laptop</h3>
+<p class="price">$5500</p>
+<p class="description">Batareyasi uzoq davom etuvchi noutbuk.</p>
+<div class="rating">⭐⭐⭐⭐ (4.6)</div>
+<button onclick="addToCart('HP Laptop', 5500)">Savatga qo'shish</button>
+</div>
+
+
+<div class="product" data-category="laptop">
+<img src="hp.webp" alt="Noutbuk">
+<h3>HP Laptop</h3>
+<p class="price">$5500</p>
+<p class="description">Batareyasi uzoq davom etuvchi noutbuk.</p>
+<div class="rating">⭐⭐⭐⭐ (4.6)</div>
+<button onclick="addToCart('HP Laptop', 5500)">Savatga qo'shish</button>
+</div>
+
+
+<div class="product" data-category="laptop">
+<img src="hp.webp" alt="Noutbuk">
+<h3>HP Laptop</h3>
+<p class="price">$5500</p>
+<p class="description">Batareyasi uzoq davom etuvchi noutbuk.</p>
+<div class="rating">⭐⭐⭐⭐ (4.6)</div>
+<button onclick="addToCart('HP Laptop', 5500)">Savatga qo'shish</button>
+</div>
+
+
+<div class="product" data-category="laptop">
+<img src="hp.webp" alt="Noutbuk">
+<h3>HP Laptop</h3>
+<p class="price">$5500</p>
+<p class="description">Batareyasi uzoq davom etuvchi noutbuk.</p>
+<div class="rating">⭐⭐⭐⭐ (4.6)</div>
+<button onclick="addToCart('HP Laptop', 5500)">Savatga qo'shish</button>
+</div>
+
+
+<div class="product" data-category="laptop">
+<img src="hp.webp" alt="Noutbuk">
+<h3>HP Laptop</h3>
+<p class="price">$5500</p>
+<p class="description">Batareyasi uzoq davom etuvchi noutbuk.</p>
+<div class="rating">⭐⭐⭐⭐ (4.6)</div>
+<button onclick="addToCart('HP Laptop', 5500)">Savatga qo'shish</button>
+</div>
+
+
+<div class="product" data-category="laptop">
+<img src="hp.webp" alt="Noutbuk">
+<h3>HP Laptop</h3>
+<p class="price">$5500</p>
+<p class="description">Batareyasi uzoq davom etuvchi noutbuk.</p>
+<div class="rating">⭐⭐⭐⭐ (4.6)</div>
+<button onclick="addToCart('HP Laptop', 5500)">Savatga qo'shish</button>
+</div>
+
+
+<div class="product" data-category="laptop">
+<img src="hp.webp" alt="Noutbuk">
+<h3>HP Laptop</h3>
+<p class="price">$5500</p>
+<p class="description">Batareyasi uzoq davom etuvchi noutbuk.</p>
+<div class="rating">⭐⭐⭐⭐ (4.6)</div>
+<button onclick="addToCart('HP Laptop', 5500)">Savatga qo'shish</button>
+</div>
+
+
+<div class="product" data-category="laptop">
+<img src="hp.webp" alt="Noutbuk">
+<h3>HP Laptop</h3>
+<p class="price">$5500</p>
+<p class="description">Batareyasi uzoq davom etuvchi noutbuk.</p>
+<div class="rating">⭐⭐⭐⭐ (4.6)</div>
+<button onclick="addToCart('HP Laptop', 5500)">Savatga qo'shish</button>
+</div>
+
+
+<div class="product" data-category="laptop">
+<img src="hp.webp" alt="Noutbuk">
+<h3>HP Laptop</h3>
+<p class="price">$5500</p>
+<p class="description">Batareyasi uzoq davom etuvchi noutbuk.</p>
+<div class="rating">⭐⭐⭐⭐ (4.6)</div>
+<button onclick="addToCart('HP Laptop', 5500)">Savatga qo'shish</button>
+</div>
+
+
+<div class="product" data-category="laptop">
+<img src="hp.webp" alt="Noutbuk">
+<h3>HP Laptop</h3>
+<p class="price">$5500</p>
+<p class="description">Batareyasi uzoq davom etuvchi noutbuk.</p>
+<div class="rating">⭐⭐⭐⭐ (4.6)</div>
+<button onclick="addToCart('HP Laptop', 5500)">Savatga qo'shish</button>
+</div>
+
+<div class="product" data-category="laptop">
+<img src="hp.webp" alt="Noutbuk">
+<h3>HP Laptop</h3>
+<p class="price">$5500</p>
+<p class="description">Batareyasi uzoq davom etuvchi noutbuk.</p>
+<div class="rating">⭐⭐⭐⭐ (4.6)</div>
+<button onclick="addToCart('HP Laptop', 5500)">Savatga qo'shish</button>
+</div>
+
+
+
+</section>
+
+<div id="cart" class="cart">
+<h3>Savat: <span id="cart-count">0</span> ta mahsulot</h3>
+<ul id="cart-items"></ul>
+<p>Jami: $<span id="cart-total">0</span></p>
+<button onclick="clearCart()">Savatni tozalash</button>
+</div>
+
+<!-- Toast notification -->
+<div id="toast" class="toast" aria-hidden="true"></div>
+<footer>
+<p>&copy; 2026 X Market. Barcha huquqlar himoyalangan.</p>
+</footer>
+
+<script>
+let cart = {};
+let cartCount = 0;
+let cartTotal = 0;
+
+function addToCart(name, price) {
+    if (cart[name]) {
+        cart[name].quantity++;
+    } else {
+        cart[name] = {price, quantity: 1};
+    }
+    cartCount++;
+    cartTotal += price;
+    updateCart();
+    localStorage.setItem('cart', JSON.stringify(cart));
+    // show inline confirmation instead of redirecting
+    showToast(`${name} savatga qo'shildi`);
+}
+
+function updateCart() {
+document.getElementById('cart-count').innerText = cartCount;
+document.getElementById('cart-total').innerText = cartTotal;
+const cartItems = document.getElementById('cart-items');
+cartItems.innerHTML = '';
+for (const [name, item] of Object.entries(cart)) {
+    const li = document.createElement('li');
+    li.innerHTML = `${name} - $${item.price} x ${item.quantity} <button onclick="removeFromCart('${name}')">Olib tashlash</button>`;
+    cartItems.appendChild(li);
+}
+}
+
+function removeFromCart(name) {
+if (cart[name]) {
+    cartCount -= cart[name].quantity;
+    cartTotal -= cart[name].price * cart[name].quantity;
+    delete cart[name];
+    updateCart();
+    localStorage.setItem('cart', JSON.stringify(cart));
+}
+}
+
+function clearCart() {
+cart = {};
+cartCount = 0;
+cartTotal = 0;
+updateCart();
+localStorage.removeItem('cart');
+}
+
+// read saved cart on load, then initialize other behaviours
+function loadCartFromStorage(){
+    const stored = localStorage.getItem('cart');
+    if (stored) {
+        try {
+            cart = JSON.parse(stored) || {};
+            cartCount = 0;
+            cartTotal = 0;
+            for (const [name, item] of Object.entries(cart)) {
+                cartCount += item.quantity || 0;
+                cartTotal += (item.price || 0) * (item.quantity || 0);
+            }
+        } catch(e) {
+            cart = {};
+            cartCount = 0;
+            cartTotal = 0;
+        }
+    }
+    updateCart();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    loadCartFromStorage();
+    const searchInput = document.getElementById('search');
+    const categoryBtns = document.querySelectorAll('.category-btn');
+    const products = document.querySelectorAll('.product');
+
+    searchInput.addEventListener('input', filterProducts);
+    categoryBtns.forEach(btn => btn.addEventListener('click', filterProducts));
+
+    function filterProducts() {
+        const searchTerm = searchInput.value.toLowerCase();
+        const activeCategory = document.querySelector('.category-btn.active').dataset.category;
+
+        products.forEach(product => {
+            const name = product.querySelector('h3').textContent.toLowerCase();
+            const description = product.querySelector('.description').textContent.toLowerCase();
+            const category = product.dataset.category;
+            const matchesSearch = name.includes(searchTerm) || description.includes(searchTerm);
+            const matchesCategory = activeCategory === 'all' || category === activeCategory;
+
+            if (matchesSearch && matchesCategory) {
+                product.style.display = 'block';
+            } else {
+                product.style.display = 'none';
+            }
+        });
+    }
+
+    // Category button active state
+    categoryBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            categoryBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        });
+    });
+});
+
+// small toast for add-to-cart confirmations
+function showToast(message, duration = 1800){
+    const toast = document.getElementById('toast');
+    if(!toast) return;
+    toast.innerText = message;
+    toast.setAttribute('aria-hidden','false');
+    toast.classList.add('visible');
+    // subtle cart pulse
+    document.getElementById('cart').classList.add('pulse');
+    setTimeout(()=>{
+        toast.classList.remove('visible');
+        toast.setAttribute('aria-hidden','true');
+        document.getElementById('cart').classList.remove('pulse');
+    }, duration);
+}
+</script>
+<a href="https://www.instagram.com" target="_blank">@FURY.13PM</a>    
+</body>
+</html>
